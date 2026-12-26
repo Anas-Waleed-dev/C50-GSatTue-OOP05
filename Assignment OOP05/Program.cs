@@ -1,4 +1,7 @@
-﻿namespace Assignment_OOP05
+﻿using Assignment_OOP05.static_class;
+
+namespace Assignment_OOP05.Shipment
+
 {
     internal class Program
     {
@@ -109,6 +112,127 @@
              */
 
             #endregion
+
+            #endregion
+            #region Part 02 — Practical 
+            //Shipment shipment1 = new Shipment("SHoo1","Standerd Box",3,50,"Cairo","Nasr city",10);
+            //Shipment shipment3 = new Shipment("SHoo1", "Standerd Box", 4, 50, "Cairo", "Nasr city", 10);
+
+            ////Shallow copy
+            //Shipment shipment2 = shipment1.ShallowCopy();
+
+
+            ////Deep copy
+            //shipment1.Destination.City = "Cairo";
+
+            //Shipment deepCopy = (Shipment)shipment1.Clone();
+
+            //deepCopy.Destination.City = "Giza";
+            //Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}"); // Cairo
+            //Console.WriteLine($"Copied Shipment Address   : {deepCopy.Destination.City}");  // Giza
+            ////static method
+            //Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Smart Delivery Management System");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+             Shipment.GetTotalShipmentsCreated();
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Creating Shipments...");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+            Shipment shipment1 = new StandardShipment("SH001", "Books", 3, 50, "Cairo", "Nasr City", 10);
+            Console.WriteLine("Standard Shipment Created");
+
+            Shipment shipment2 = new ExpressShipment("SH002", "Electronics", 2, 80, "Alexandria", "Smouha", 5,30);
+            Console.WriteLine("Express Shipment Created");
+
+            Shipment shipment3 = new InternationalShipment("SH003", "Clothes", 8, 200, "Giza", "Dokki", 12,"UAE",100);
+            Console.WriteLine("International Shipment Created");
+            Console.WriteLine();
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Object Copying");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Shipment assignedShipment = shipment1;
+            Console.WriteLine($"Original Shipment : {shipment1.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment : {assignedShipment.TrackingCode}");
+            Console.WriteLine();
+            Console.WriteLine($"Same Object : {ReferenceEquals(shipment1, assignedShipment)}");
+            Console.WriteLine();
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine("Shallow Copy");
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine();
+
+            Shipment shallowCopy = shipment1.ShallowCopy();
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallowCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine("Changing copied shipment address...");
+            Console.WriteLine();
+            shallowCopy.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {shallowCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shallowCopy.Destination)}");
+            Console.WriteLine();
+            shipment1.Destination.City = "Cairo";
+
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine("Deep Copy");
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine();
+            Shipment deepCopy = shipment1.DeepCopy();
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deepCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine("Changing copied shipment address...");
+            Console.WriteLine();
+            deepCopy.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address   : {deepCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deepCopy.Destination)}");
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Tracking Status");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+            shipment1.UpdateTrackingStatus("Out For Delivery");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Static Utilities");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("---------------------------------------");
+            Console.WriteLine();
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Partial Method");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+            shipment1.UpdateTrackingStatus("Delivered");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Assignment Completed");
+          
+            DeliveryUtilities.PrintSeparator();
 
             #endregion
         }
